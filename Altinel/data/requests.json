@@ -1,0 +1,18 @@
+[
+    {
+        "id": "3945b7260035c3c0",
+        "date": "2026-06-28",
+        "time": "10:00",
+        "participants": "15",
+        "first_name": "Mauro",
+        "last_name": "Spadafora",
+        "email": "mauro.spadafora@gmail.com",
+        "phone": "+41792087579",
+        "notes": "",
+        "lang": "it",
+        "status": "confirmed",
+        "ip": "93.187.210.22",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0",
+        "submitted_at": "2026-05-21 15:29:24"
+    }
+]
