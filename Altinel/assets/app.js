@@ -50,6 +50,8 @@
       time: val('time') || '-',
       participants: val('participants') || '-',
       name: `${val('first_name')} ${val('last_name')}`.trim() || '-',
+      booking_type: val('booking_type') || '-',
+      end_time: val('end_time') || '-',
       email: val('email') || '-',
       phone: val('phone') || '-',
       notes: val('notes') || ''
@@ -59,7 +61,9 @@
       <div class="notice">
         <strong>${escapeHtml(text('review', 'Summary'))}</strong><br><br>
         <div><span class="summary-label">${escapeHtml(text('date', 'Date'))}:</span> ${escapeHtml(summary.date)}</div>
+        <div><span class="summary-label">Tipologia:</span> ${escapeHtml(summary.booking_type)}</div>
         <div><span class="summary-label">${escapeHtml(text('time', 'Time'))}:</span> ${escapeHtml(summary.time)}</div>
+        <div><span class="summary-label">Orario fine:</span> ${escapeHtml(summary.end_time)}</div>
         <div><span class="summary-label">${escapeHtml(text('participants', 'Participants'))}:</span> ${escapeHtml(summary.participants)}</div>
         <br>
         <div><span class="summary-label">${escapeHtml(text('name', 'Name'))}:</span> ${escapeHtml(summary.name)}</div>
@@ -90,6 +94,15 @@
         showNotice(text('selectTime', 'Select a valid time.'));
         return false;
       }
+      if (!val('booking_type')) {
+  showNotice('Seleziona la tipologia di prenotazione');
+  return false;
+}
+
+if (!val('end_time')) {
+  showNotice('Inserisci un orario di fine evento');
+  return false;
+}
       if (!val('participants')) {
         showNotice(text('selectParticipants', 'Select the number of participants.'));
         return false;

@@ -606,13 +606,20 @@ function current_base_url(): string {
 
 function send_booking_email(array $payload): bool {
   $to = BOOKING_EMAIL_TO;
-  $subject = '[' . SITE_NAME . '] New booking request - ' . ($payload['date'] ?? '');
+  $subject =
+'[' . SITE_NAME . '] Nuova richiesta - ' .
+($payload['first_name'] ?? '') . ' ' .
+($payload['last_name'] ?? '') .
+' - ' .
+($payload['date'] ?? '');
   $lines = [];
   $lines[] = 'New booking request from ' . SITE_NAME;
   $lines[] = '';
-  $lines[] = 'Date: ' . ($payload['date'] ?? '');
-  $lines[] = 'Arrival time: ' . ($payload['time'] ?? '');
-  $lines[] = 'Participants: ' . ($payload['participants'] ?? '');
+  $lines[] = 'Data: ' . ($payload['date'] ?? '');
+$lines[] = 'Tipologia: ' . ($payload['booking_type'] ?? '');
+$lines[] = 'Orario arrivo: ' . ($payload['time'] ?? '');
+$lines[] = 'Orario fine: ' . ($payload['end_time'] ?? '');
+$lines[] = 'Partecipanti: ' . ($payload['participants'] ?? '');
   $lines[] = 'Language: ' . ($payload['lang'] ?? 'it');
   $lines[] = '';
   $lines[] = 'Name: ' . ($payload['first_name'] ?? '') . ' ' . ($payload['last_name'] ?? '');

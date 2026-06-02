@@ -23,6 +23,8 @@ if (!csrf_check($_POST['csrf'] ?? null)) {
 
 $date = trim((string) ($_POST['date'] ?? ''));
 $time = trim((string) ($_POST['time'] ?? ''));
+$bookingType = trim((string) ($_POST['booking_type'] ?? ''));
+$endTime = trim((string) ($_POST['end_time'] ?? ''));
 $participants = trim((string) ($_POST['participants'] ?? ''));
 $first = trim((string) ($_POST['first_name'] ?? ''));
 $last = trim((string) ($_POST['last_name'] ?? ''));
@@ -53,7 +55,17 @@ if (!$time || !validate_time($time)) {
   echo json_encode(['ok' => false, 'message' => t('submit_invalid_time', $lang)]);
   exit;
 }
+if (!$bookingType) {
+  http_response_code(400);
+  echo json_encode(['ok' => false, 'message' => 'Seleziona la tipologia di prenotazione']);
+  exit;
+}
 
+if (!$endTime || !validate_time($endTime)) {
+  http_response_code(400);
+  echo json_encode(['ok' => false, 'message' => 'Inserisci un orario di fine valido']);
+  exit;
+}
 if (!$participants) {
   http_response_code(400);
   echo json_encode(['ok' => false, 'message' => t('submit_invalid_participants', $lang)]);
@@ -82,6 +94,8 @@ $payload = [
   'id' => bin2hex(random_bytes(8)),
   'date' => $date,
   'time' => $time,
+  'end_time' => $endTime,
+  'booking_type' => $bookingType,
   'participants' => $participants,
   'first_name' => $first,
   'last_name' => $last,

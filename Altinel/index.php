@@ -291,8 +291,13 @@ $jsTexts = [
 
                 <div class="grid2">
                   <div class="input">
-                    <label for="time"><?php echo h(t('arrival_time', $lang)); ?></label>
-                    <input id="time" name="time" type="time" required>
+                    <label for="booking_type">Tipologia prenotazione</label>
+                    <select id="booking_type" name="booking_type" required>
+                      <option value="">Seleziona</option>
+                      <option value="Giornata intera">Giornata intera</option>
+                      <option value="Mezza giornata mattina">Mezza giornata mattina</option>
+                      <option value="Mezza giornata pomeriggio">Mezza giornata pomeriggio</option>
+                    </select>
                   </div>
 
                   <div class="input">
@@ -306,12 +311,18 @@ $jsTexts = [
                     </select>
                   </div>
                 </div>
+                
+                <div class="grid2">
+                  <div class="input">
+                    <label for="time">Orario arrivo</label>
+                    <input id="time" name="time" type="time" required>
+                  </div>
 
-                <div class="input">
-                  <label for="notes"><?php echo h(t('notes', $lang)); ?></label>
-                  <textarea id="notes" name="notes" placeholder="<?php echo h(t('notes_placeholder', $lang)); ?>"></textarea>
+                  <div class="input">
+                    <label for="end_time">Orario fine evento</label>
+                    <input id="end_time" name="end_time" type="time" required>
+                  </div>
                 </div>
-              </fieldset>
 
               <fieldset data-step="3">
                 <div class="notice">
